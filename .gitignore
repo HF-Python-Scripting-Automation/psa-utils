@@ -1,0 +1,42 @@
+# --- Python Artefakte ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# --- Build & Distribution ---
+# Das hier löst dein "socket_com.egg-info" Problem
+*.egg-info/
+.eggs/
+build/
+dist/
+develop-eggs/
+downloads/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+MANIFEST
+
+# --- Virtuelle Umgebungen ---
+.venv/
+venv/
+ENV/
+env/
+
+# --- IDEs (PyCharm & VS Code) ---
+.idea/
+.vscode/
+*.swp
+*.bak
+
+# --- Logs & Temporäres ---
+*.log
+.pytest_cache/
+.tox/
+
+# --- Secrets (Wichtig für Utils) ---
+.env
