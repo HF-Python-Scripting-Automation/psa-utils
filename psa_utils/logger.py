@@ -14,7 +14,7 @@ _DEFAULT_LOG_DIR = "logs"
 
 class ColorFormatter(logging.Formatter):
     """
-    Block-Formatter mit Datum: [YYYY-MM-DD HH:MM:SS] | LEVEL | (Context) location - Message
+    Block-Formatter mit Datum: [HH:MM:SS] | LEVEL | (Context) location - Message
     Ganze Zeile farbig, INFO = Blau, DEBUG = Cyan.
     """
 
@@ -28,19 +28,19 @@ class ColorFormatter(logging.Formatter):
 
     def format(self, record: logging.LogRecord) -> str:
         level_color = self.COLORS.get(record.levelno, "")
-        asctime = self.formatTime(record, datefmt='%Y-%m-%d %H:%M:%S')
+        # Uhrzeit kompakt ohne Datum für die Konsole
+        asctime = self.formatTime(record, datefmt='%H:%M:%S')
 
-        level_name = f"{record.levelname:>8}"
+        # Kompakte Breiten: Level auf 5 Zeichen, Context und Location ohne festes Padding
+        level_name = f"{record.levelname:5}"
         context = f"({record.name})"
-        context_fixed = f"{context:<14}"
         location = f"{record.filename}:{record.lineno}"
-        location_fixed = f"{location:<20}"
 
         log_fmt = (
             f"{Style.DIM}[{asctime}]{Style.RESET_ALL} |"
             f"{level_color}{level_name}{Style.RESET_ALL}| "
-            f"{context_fixed} "
-            f"{Style.DIM}{location_fixed}{Style.RESET_ALL} - "
+            f"{context} "
+            f"{Style.DIM}{location}{Style.RESET_ALL} - "
             f"{level_color}%(message)s{Style.RESET_ALL}"
         )
 
@@ -108,8 +108,9 @@ def get_logger(
         # mode='a' würde neue Logs unten anfügen
         file_mode = 'w' if clear else 'a'
 
+        # Kompakteres Format für die Datei
         file_format = logging.Formatter(
-            '[%(asctime)s] |%(levelname)8s| (%(name)-10s) %(filename)s:%(lineno)-4d - %(message)s',
+            '[%(asctime)s] |%(levelname)5s| (%(name)s) %(filename)s:%(lineno)s - %(message)s',
             datefmt='%Y-%m-%d %H:%M:%S'
         )
         file_handler = logging.FileHandler(full_path, encoding='utf-8', mode=file_mode)
@@ -120,17 +121,18 @@ def get_logger(
 
 
 # --- EXAMPLE USAGE (Uncomment to test) ---
-# if __name__ == "__main__":
-#     # 1. Setup: Define where to save logs and if old ones should be deleted
-#     configure_logging(log_dir="test_logs", clear_old_logs=True)
+if __name__ == "__main__":
+#      # 1. Setup: Define where to save logs and if old ones should be deleted
+
+    configure_logging(log_dir="test_logs", clear_old_logs=True)
 #
-#     # 2. Create Loggers for different parts of your app
-#     log_srv = get_logger("Server", filename="system.log", level=logging.DEBUG)
-#     log_db  = get_logger("Database") # Default level is INFO
+#      # 2. Create Loggers for different parts of your app
+#      log_srv = get_logger("Server", filename="system.log", level=logging.DEBUG)
+#      log_db  = get_logger("Database") # Default level is INFO
 #
-#     # 3. Start logging
-#     log_srv.debug("This is a debug message (Cyan)")
-#     log_srv.info("This is an info message (Blue)")
-#     log_srv.warning("This is a warning (Yellow)")
-#     log_srv.error("This is an error (Red)")
-#     log_srv.critical("This is critical (Bold Red)")
+#      # 3. Start logging
+#      log_srv.debug("This is a debug message (Cyan)")
+#      log_srv.info("This is an info message (Blue)")
+#      log_srv.warning("This is a warning (Yellow)")
+#      log_srv.error("This is an error (Red)")
+#      log_srv.critical("This is critical (Bold Red)")
