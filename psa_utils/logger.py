@@ -120,17 +120,19 @@ def get_logger(
 
 
 # --- EXAMPLE USAGE (Uncomment to test) ---
-# if __name__ == "__main__":
-#     # 1. Setup: Define where to save logs and if old ones should be deleted
-#     configure_logging(log_dir="test_logs", clear_old_logs=True)
-#
-#     # 2. Create Loggers for different parts of your app
-#     log_srv = get_logger("Server", filename="system.log", level=logging.DEBUG)
-#     log_db  = get_logger("Database") # Default level is INFO
-#
-#     # 3. Start logging
-#     log_srv.debug("This is a debug message (Cyan)")
-#     log_srv.info("This is an info message (Blue)")
-#     log_srv.warning("This is a warning (Yellow)")
-#     log_srv.error("This is an error (Red)")
-#     log_srv.critical("This is critical (Bold Red)")
+"""
+if __name__ == "__main__":
+     # 1. Setup: Define where to save logs and if old ones should be deleted
+     configure_logging(log_dir="test_logs", clear_old_logs=True)
+
+     # 2. Create Loggers for different parts of your app
+     log_srv = get_logger("Server", filename="system.log", level=logging.DEBUG)
+     log_db  = get_logger("Database") # Default level is INFO
+
+     # 3. Start logging
+     log_srv.debug("This is a debug message (Cyan)")
+     log_srv.info("This is an info message (Blue)")
+     log_srv.warning("This is a warning (Yellow)")
+     log_srv.error("This is an error (Red)")
+     log_srv.critical("This is critical (Bold Red)")
+"""
